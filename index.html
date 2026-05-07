@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invictus — Project Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --dark: #111111;
+    --accent: #C4A35A;
+    --accent-dark: #9B7D3A;
+    --mid: #333333;
+    --light: #F0EFE9;
+    --border: #E0DFDA;
+    --text: #444444;
+    --text-light: #888888;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; background: rgba(250,250,250,0.9); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 4px; color: var(--dark); text-decoration: none; }
+  .logo em { font-style: normal; color: var(--accent); }
+  nav { display: flex; gap: 40px; align-items: center; }
+  nav a { font-size: 14px; font-weight: 500; color: var(--text-light); text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; }
+  nav a:hover { color: var(--dark); }
+  nav a.cta-btn {
+    background: var(--dark); color: var(--bg) !important; padding: 10px 24px; border-radius: 2px; letter-spacing: 1px; font-size: 12px;
+    transition: background 0.2s !important;
+  }
+  nav a.cta-btn:hover { background: var(--accent) !important; }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 60px 80px; max-width: 1400px; margin: 0 auto; position: relative;
+  }
+  .hero-tag { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 88px); font-weight: 700; color: var(--dark);
+    line-height: 1.05; max-width: 900px; letter-spacing: -1px; margin-bottom: 32px;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p { font-size: 20px; color: var(--text-light); max-width: 560px; line-height: 1.7; margin-bottom: 48px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 20px; align-items: center; }
+  .btn-dark { background: var(--dark); color: var(--bg); padding: 16px 36px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 1px; display: inline-block; transition: all 0.2s; }
+  .btn-dark:hover { background: var(--accent); }
+  .btn-line { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: color 0.2s; }
+  .btn-line:hover { color: var(--accent); }
+
+  .marquee {
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 24px 0; overflow: hidden; background: var(--bg);
+  }
+  .marquee-inner { display: flex; gap: 60px; animation: scroll 20s linear infinite; white-space: nowrap; }
+  .marquee-inner span { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 4px; text-transform: uppercase; color: var(--text-light); }
+  .marquee-inner span::after { content: ' · '; color: var(--accent); margin-left: 60px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .services-section { padding: 120px 60px; max-width: 1400px; margin: 0 auto; }
+  .sec-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+  .sec-title { font-size: 48px; font-weight: 700; color: var(--dark); margin-bottom: 80px; letter-spacing: -0.5px; max-width: 700px; line-height: 1.1; }
+  .svc-row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 40px; padding: 48px 0; border-top: 1px solid var(--border); align-items: start; transition: background 0.2s; cursor: pointer; }
+  .svc-row:hover { background: rgba(196,163,90,0.04); padding-left: 16px; padding-right: 16px; margin: 0 -16px; }
+  .svc-num { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text-light); padding-top: 4px; }
+  .svc-row h3 { font-size: 24px; font-weight: 600; color: var(--dark); margin-bottom: 12px; }
+  .svc-row p { font-size: 15px; color: var(--text-light); line-height: 1.7; }
+  .svc-row .svc-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(196,163,90,0.3); padding: 4px 12px; border-radius: 2px; margin-top: 16px; }
+
+  .stats { background: var(--dark); padding: 80px 60px; }
+  .stats-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+  .s-item { background: var(--dark); padding: 48px 40px; }
+  .s-item .num { font-size: 56px; font-weight: 700; color: var(--bg); line-height: 1; margin-bottom: 12px; }
+  .s-item .num span { color: var(--accent); }
+  .s-item .desc { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+  .why { padding: 120px 60px; background: var(--light); }
+  .why-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+  .why-left .sec-title { margin-bottom: 24px; }
+  .why-left p { font-size: 17px; color: var(--text-light); line-height: 1.8; }
+  .why-points { display: flex; flex-direction: column; gap: 0; }
+  .why-point { padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .why-point:last-child { border-bottom: none; }
+  .why-point h4 { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .why-point h4::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; display: inline-block; }
+  .why-point p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+  .areas { padding: 120px 60px; max-width: 1400px; margin: 0 auto; }
+  .areas-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .areas-header h2 { font-size: 36px; font-weight: 700; color: var(--dark); }
+  .areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); }
+  .area-card { background: var(--bg); padding: 48px 36px; transition: all 0.3s; position: relative; }
+  .area-card:hover { background: var(--dark); }
+  .area-card:hover h3, .area-card:hover p { color: var(--bg); }
+  .area-card:hover .area-icon { opacity: 0.6; }
+  .area-icon { font-size: 32px; margin-bottom: 20px; opacity: 0.3; transition: opacity 0.3s; }
+  .area-card h3 { font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 10px; transition: color 0.3s; }
+  .area-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; transition: color 0.3s; }
+  .area-tag { display: inline-block; margin-top: 20px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+
+  .cta-strip { background: var(--accent); padding: 80px 60px; text-align: center; }
+  .cta-strip h2 { font-size: 40px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+  .cta-strip p { font-size: 18px; color: rgba(17,17,17,0.6); margin-bottom: 36px; }
+  .cta-strip a { background: var(--dark); color: var(--bg); padding: 16px 40px; border-radius: 2px; text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: 1px; display: inline-block; transition: all 0.2s; }
+  .cta-strip a:hover { opacity: 0.8; }
+
+  footer { background: var(--dark); padding: 60px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand .logo { display: block; margin-bottom: 16px; color: var(--bg); }
+  .footer-brand p { color: rgba(255,255,255,0.3); font-size: 14px; line-height: 1.7; }
+  .fcol h4 { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+  .fcol a { display: block; color: rgba(255,255,255,0.4); font-size: 14px; text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .fcol a:hover { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    header { padding: 16px 20px; }
+    nav { gap: 20px; }
+    nav a:not(.cta-btn) { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero h1 { font-size: 36px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .services-section, .why, .areas { padding: 60px 20px; }
+    .why-inner { grid-template-columns: 1fr; gap: 40px; }
+    .areas-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">INVICT<em>US</em></a>
+  <nav>
+    <a href="#">Services</a>
+    <a href="#">Industries</a>
+    <a href="#">About</a>
+    <a href="#">Projects</a>
+    <a href="#" class="cta-btn">START A PROJECT</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Project Management</div>
+  <h1>We Manage Complex Projects.<br><span class="accent">You Focus on Growth.</span></h1>
+  <p>Invictus is a dedicated project management company for energy, infrastructure, and development projects. We own the execution — from planning through operations — so you don't have to.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-dark">Work With Us</a>
+    <a href="#" class="btn-line">See our methodology</a>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Energy</span><span>Infrastructure</span><span>Solar & Wind</span><span>Power Plants</span><span>Oil & Gas</span><span>Ports & Logistics</span><span>Project Development</span><span>Construction Management</span><span>Operations & Maintenance</span><span>Energy</span><span>Infrastructure</span><span>Solar & Wind</span><span>Power Plants</span><span>Oil & Gas</span><span>Ports & Logistics</span><span>Project Development</span><span>Construction Management</span><span>Operations & Maintenance</span>
+  </div>
+</div>
+
+<section class="services-section">
+  <div class="sec-label">What We Do</div>
+  <h2 class="sec-title">Four ways we make your project succeed.</h2>
+
+  <div class="svc-row">
+    <div class="svc-num">01</div>
+    <div>
+      <h3>Project Planning & Development</h3>
+      <p>We structure your project from day one — feasibility studies, site assessment, regulatory navigation, and procurement strategy.</p>
+    </div>
+    <div>
+      <span class="svc-tag">Planning Phase</span>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-num">02</div>
+    <div>
+      <h3>Construction Management</h3>
+      <p>We oversee every contractor, schedule, and budget line. Our team ensures QC, HSE compliance, and timely delivery on-site.</p>
+    </div>
+    <div>
+      <span class="svc-tag">Execution Phase</span>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-num">03</div>
+    <div>
+      <h3>Commissioning & Handover</h3>
+      <p>Structured testing, certification, and knowledge transfer. We make sure your asset is truly ready for operation.</p>
+    </div>
+    <div>
+      <span class="svc-tag">Delivery Phase</span>
+    </div>
+  </div>
+
+  <div class="svc-row">
+    <div class="svc-num">04</div>
+    <div>
+      <h3>Operations & Maintenance</h3>
+      <p>Post-construction O&M strategies tailored to your asset — maximizing performance, uptime, and return on investment.</p>
+    </div>
+    <div>
+      <span class="svc-tag">Operations Phase</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stats-grid">
+    <div class="s-item"><div class="num">250<span>+</span></div><div class="desc">Projects Delivered</div></div>
+    <div class="s-item"><div class="num">15</div><div class="desc">Countries</div></div>
+    <div class="s-item"><div class="num">$4.2<span>B</span></div><div class="desc">Value Managed</div></div>
+    <div class="s-item"><div class="num">98<span>%</span></div><div class="desc">On-Time Delivery</div></div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="why-inner">
+    <div class="why-left">
+      <div class="sec-label">Why Invictus</div>
+      <h2 class="sec-title">Not consultants. Not contractors. Partners.</h2>
+      <p>We align our incentives with yours. Our team embeds in your project as a true extension of your organization — sharing risk, owning outcomes, and delivering with the urgency of someone who has skin in the game.</p>
+    </div>
+    <div class="why-points">
+      <div class="why-point">
+        <h4>One partner from concept to commissioning</h4>
+        <p>No hand-offs, no gaps in accountability. We stay with your project through every phase.</p>
+      </div>
+      <div class="why-point">
+        <h4>Built for complex, multi-stakeholder projects</h4>
+        <p>Cross-border regulations, multiple contractors, government agencies — we navigate the complexity.</p>
+      </div>
+      <div class="why-point">
+        <h4>Energy sector expertise is core, not peripheral</h4>
+        <p>Our team has operated power plants and trading desks. We understand the technical reality.</p>
+      </div>
+      <div class="why-point">
+        <h4>Transparent reporting, always</h4>
+        <p>Real-time dashboards, clear milestones, and honest escalation — no surprises at project close.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="areas">
+  <div class="areas-header">
+    <div>
+      <div class="sec-label">Industries</div>
+      <h2>Sectors we specialize in.</h2>
+    </div>
+    <a href="#" class="btn-line">View all sectors</a>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">☀️</div>
+      <h3>Solar & Wind</h3>
+      <p>Utility-scale renewable projects, from greenfield development through grid connection and beyond.</p>
+      <span class="area-tag">Renewable Energy</span>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">⚡</div>
+      <h3>Power & Utilities</h3>
+      <p>Combined-cycle gas plants, transmission lines, and utility infrastructure projects.</p>
+      <span class="area-tag">Energy</span>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏗️</div>
+      <h3>Infrastructure</h3>
+      <p>Ports, logistics hubs, and civil infrastructure — built to spec, delivered on time.</p>
+      <span class="area-tag">Infrastructure</span>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🛢️</div>
+      <h3>Oil & Gas</h3>
+      <p>Upstream and midstream project execution with deep understanding of energy commodity markets.</p>
+      <span class="area-tag">Energy</span>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🌾</div>
+      <h3>Agricultural Commodities</h3>
+      <p>Storage, processing, and logistics infrastructure for global commodity supply chains.</p>
+      <span class="area-tag">Commodities</span>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">💎</div>
+      <h3>Minerals & Mining</h3>
+      <p>Mining infrastructure and processing facility delivery with strict safety and environmental standards.</p>
+      <span class="area-tag">Resources</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <h2>Have a project in mind?</h2>
+  <p>Let's start a conversation. No pitch decks — just a direct discussion about your goals.</p>
+  <a href="#">Get in Touch</a>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo">INVICT<em>US</em></a>
+    <p>Project management excellence across energy, infrastructure, and development sectors worldwide.</p>
+  </div>
+  <div class="fcol"><h4>Services</h4><a href="#">Planning</a><a href="#">Construction</a><a href="#">Commissioning</a><a href="#">O&M</a></div>
+  <div class="fcol"><h4>Industries</h4><a href="#">Energy</a><a href="#">Infrastructure</a><a href="#">Commodities</a><a href="#">Mining</a></div>
+  <div class="fcol"><h4>Company</h4><a href="#">About</a><a href="#">Locations</a><a href="#">Contact</a><a href="#">Privacy</a></div>
+</footer>
+
+</body>
+</html>
